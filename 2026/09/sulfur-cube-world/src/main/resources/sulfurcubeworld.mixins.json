@@ -1,0 +1,21 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.sulfurcubeworld.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"BlockAwakenMixin",
+		"BlockShapeMixin",
+		"ExplosionAwakenMixin",
+		"IllegalCubeArchetypeMixin",
+		"SulfurCubeKnockbackMixin"
+	],
+	"client": [
+		"client.AtlasReloadMixin",
+		"client.BakedQuadMixin",
+		"client.SulfurShellRenderMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

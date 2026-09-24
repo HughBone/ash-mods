@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "pickup-teleport",
+	"version": "${version}",
+	"name": "Pickup Teleport",
+	"description": "Every item you pick up off the ground flings you to a random spot within 100,000 blocks.",
+	"authors": [
+		"HughBone"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/pickup-teleport/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.pickupteleport.PickupTeleport"
+		]
+	},
+	"mixins": [
+		"pickup-teleport.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25"
+	}
+}

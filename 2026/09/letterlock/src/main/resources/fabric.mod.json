@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "letterlock",
+	"version": "${version}",
+	"name": "letterlock",
+	"description": "Every 10 seconds a letter is locked: items whose name starts with it cannot be placed or used, are confiscated from inventories, and vanish from the creative menu.",
+	"authors": [
+		"HughBone"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/letterlock/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.letterlock.Letterlock"
+		],
+		"client": [
+			"com.letterlock.client.LetterlockClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "letterlock.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

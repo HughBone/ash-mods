@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.pickupmobspawn.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ItemEntityMixin",
+		"ServerGamePacketListenerImplMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

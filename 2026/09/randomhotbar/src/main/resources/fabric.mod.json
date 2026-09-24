@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "randomhotbar",
+	"version": "${version}",
+	"name": "Random Hotbar",
+	"description": "Type /randomhotbar to have your hotbar filled with random items every 30 seconds.",
+	"authors": [
+		"HughBone"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/randomhotbar/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.randomhotbar.Randomhotbar"
+		],
+		"client": [
+			"com.randomhotbar.client.RandomhotbarClient"
+		]
+	},
+	"mixins": [
+		"randomhotbar.mixins.json",
+		{
+			"config": "randomhotbar.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

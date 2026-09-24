@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "colorswap",
+	"version": "${version}",
+	"name": "Build Color Swap",
+	"description": "Every 60 seconds the allowed build color changes. Inventories are cleared and the creative menu only shows blocks matching the active color.",
+	"authors": ["HughBone"],
+	"license": "CC0-1.0",
+	"icon": "assets/colorswap/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.colorswap.ColorSwap"],
+		"client": ["com.colorswap.client.ColorSwapClient"]
+	},
+	"mixins": [
+		{
+			"config": "colorswap.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

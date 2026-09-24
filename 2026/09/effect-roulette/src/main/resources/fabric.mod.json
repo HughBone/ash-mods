@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "effectroulette",
+	"version": "${version}",
+	"name": "Effect Roulette",
+	"description": "Run /roulette start and get a random potion effect every 60 seconds until you stop it.",
+	"authors": [
+		"HughBone"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/effectroulette/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.effectroulette.EffectRoulette"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
