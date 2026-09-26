@@ -31,7 +31,7 @@ public final class PickupTriviaCommand {
 	}
 
 	private static int set(CommandSourceStack source, boolean value) {
-		PickupTrivia.setEnabled(value);
+		PickupTrivia.setEnabled(source.getServer(), value);
 
 		// Switching on resets the pool, so say how many questions that is.
 		String detail = value ? " (" + PickupTrivia.questionCount() + " questions)" : "";
@@ -48,7 +48,7 @@ public final class PickupTriviaCommand {
 	}
 
 	private static int reload(CommandSourceStack source) {
-		int count = PickupTrivia.reload();
+		int count = PickupTrivia.reload(source.getServer());
 		source.sendSuccess(() -> Component.literal("Reloaded " + count + " trivia questions."), true);
 		return count;
 	}

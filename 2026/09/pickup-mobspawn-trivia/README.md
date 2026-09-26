@@ -16,8 +16,12 @@ Pick up an item, and mobs appear — one per item, anything in the game.
 ## Trivia
 
 Pick up an item, and you are frozen in place until you answer a multiple-choice
-question. You can still look around and talk in chat while you think; type `A`,
-`B`, `C` or `D` to answer. A wrong answer re-asks the same question.
+question. A small menu pops up in the middle of the screen with the question and four
+buttons, A–D. Escape won't close it. Click the right answer to move again. A wrong
+answer greys out that button and leaves the question up.
+
+The menu needs the mod installed on the client too. A player joining without it gets
+the question in chat instead and types `A`, `B`, `C` or `D` to answer.
 
 No question is asked twice while trivia is on. The pool is shared by everyone on the
 server, and once every question has been asked the server is told so and trivia

@@ -7,6 +7,13 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.pickupmobspawn.trivia.net.TriviaAnswerPayload;
+import com.pickupmobspawn.trivia.net.TriviaQuestionPayload;
+import com.pickupmobspawn.trivia.net.TriviaResultPayload;
+
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -17,6 +24,11 @@ import net.minecraft.world.entity.player.Player;
 /**
  * Asks a multiple-choice question when a player picks something up and holds them in
  * place until they answer it correctly.
+ *
+ * <p>Players with the mod installed get an on-screen menu they cannot close and answer
+ * by clicking a button. Anyone without it (a vanilla client on a modded server) gets the
+ * question in chat and types the letter instead, so they are never frozen with no way
+ * to answer.
  *
  * <p>A player has at most one pending question: picking up a second item while already
  * frozen does not stack up a queue of questions to work through.
@@ -46,18 +58,25 @@ public final class PickupTrivia {
 	public static void init() {
 		config = TriviaConfig.load();
 		enabled = config.enabledByDefault();
+
+		PayloadTypeRegistry.clientboundPlay().register(TriviaQuestionPayload.ID, TriviaQuestionPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(TriviaResultPayload.ID, TriviaResultPayload.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(TriviaAnswerPayload.ID, TriviaAnswerPayload.CODEC);
+
+		ServerPlayNetworking.registerGlobalReceiver(TriviaAnswerPayload.ID, (payload, context) ->
+			context.server().execute(() -> answer(context.player(), payload.choice())));
 	}
 
 	public static boolean isEnabled() {
 		return enabled;
 	}
 
-	public static void setEnabled(boolean value) {
+	public static void setEnabled(MinecraftServer server, boolean value) {
 		enabled = value;
 
 		// Turning the feature off must not leave anyone frozen forever.
 		if (!value) {
-			pending.clear();
+			cancelAll(server);
 		} else {
 			// Switching back on starts a fresh run through the whole question pool.
 			used.clear();
@@ -65,10 +84,10 @@ public final class PickupTrivia {
 	}
 
 	/** Re-reads the config file. Returns the number of questions now loaded. */
-	public static int reload() {
+	public static int reload(MinecraftServer server) {
 		TriviaConfig reloaded = TriviaConfig.load();
 		config = reloaded;
-		pending.clear();
+		cancelAll(server);
 		used.clear();
 		return reloaded.questions().size();
 	}
@@ -91,6 +110,22 @@ public final class PickupTrivia {
 
 	public static void forget(Player player) {
 		pending.remove(player.getUUID());
+	}
+
+	/** Unfreezes everyone and closes any trivia menu still open on their screen. */
+	private static void cancelAll(MinecraftServer server) {
+		for (UUID id : pending.keySet()) {
+			ServerPlayer player = server == null ? null : server.getPlayerList().getPlayer(id);
+			if (player != null && hasMenu(player)) {
+				ServerPlayNetworking.send(player, new TriviaResultPayload(TriviaResultPayload.Result.CANCELLED));
+			}
+		}
+		pending.clear();
+	}
+
+	/** Whether this player's client has the mod, and so can show the trivia menu. */
+	private static boolean hasMenu(ServerPlayer player) {
+		return ServerPlayNetworking.canSend(player, TriviaQuestionPayload.ID);
 	}
 
 	/** Called on pickup; asks a question unless the player already has one open. */
@@ -138,12 +173,12 @@ public final class PickupTrivia {
 	 * than silently repeating questions or freezing someone with nothing to answer.
 	 */
 	private static void exhausted(ServerPlayer player) {
-		setEnabled(false);
+		MinecraftServer server = player.level().getServer();
+		setEnabled(server, false);
 
 		Component message = Component.literal("Out of trivia questions - Pickup Trivia is now OFF.")
 			.withStyle(ChatFormatting.GOLD);
 
-		MinecraftServer server = player.level().getServer();
 		if (server != null) {
 			server.getPlayerList().broadcastSystemMessage(message, false);
 		} else {
@@ -152,6 +187,11 @@ public final class PickupTrivia {
 	}
 
 	private static void ask(ServerPlayer player, TriviaQuestion question) {
+		if (hasMenu(player)) {
+			ServerPlayNetworking.send(player, new TriviaQuestionPayload(question));
+			return;
+		}
+
 		player.sendSystemMessage(Component.literal("Answer to move again:").withStyle(ChatFormatting.GOLD));
 		player.sendSystemMessage(Component.literal(question.question()).withStyle(ChatFormatting.YELLOW));
 
@@ -188,8 +228,7 @@ public final class PickupTrivia {
 	 * <p>Must run on the server thread.
 	 */
 	public static boolean handleChat(ServerPlayer player, String message) {
-		TriviaQuestion question = pending.get(player.getUUID());
-		if (question == null) {
+		if (!pending.containsKey(player.getUUID())) {
 			return false;
 		}
 
@@ -199,16 +238,37 @@ public final class PickupTrivia {
 			return false;
 		}
 
-		if (guess == question.answerIndex()) {
+		answer(player, guess);
+		return true;
+	}
+
+	/**
+	 * Grades a guess, whether it came from a menu button or a letter typed in chat.
+	 * Must run on the server thread.
+	 */
+	private static void answer(ServerPlayer player, int guess) {
+		TriviaQuestion question = pending.get(player.getUUID());
+
+		// A click can arrive after trivia was switched off, or be forged out of range.
+		if (question == null || guess < 0 || guess >= TriviaQuestion.CHOICE_COUNT) {
+			return;
+		}
+
+		boolean correct = guess == question.answerIndex();
+		if (correct) {
 			pending.remove(player.getUUID());
+		}
+
+		if (hasMenu(player)) {
+			ServerPlayNetworking.send(player, new TriviaResultPayload(
+				correct ? TriviaResultPayload.Result.CORRECT : TriviaResultPayload.Result.WRONG));
+		} else if (correct) {
 			player.sendSystemMessage(Component.literal("Correct - you can move again.")
 				.withStyle(ChatFormatting.GREEN));
 		} else {
 			player.sendSystemMessage(Component.literal("Wrong. Try again.").withStyle(ChatFormatting.RED));
 			ask(player, question);
 		}
-
-		return true;
 	}
 
 	/** Pins a frozen player to where they were, ignoring look direction. */
