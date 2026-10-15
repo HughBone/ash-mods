@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.pickupmobspawn.PickupMobSpawn;
 import com.pickupmobspawn.trivia.net.TriviaAnswerPayload;
 import com.pickupmobspawn.trivia.net.TriviaQuestionPayload;
 import com.pickupmobspawn.trivia.net.TriviaResultPayload;
@@ -16,9 +17,13 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -48,6 +53,18 @@ public final class PickupTrivia {
 	 * two identical entries in the config are still two separate questions to ask.
 	 */
 	private static final Set<Integer> used = ConcurrentHashMap.newKeySet();
+
+	/**
+	 * Max-health modifier that grows by one heart per wrong answer. Permanent modifiers
+	 * are saved with the player and carried over on respawn, so the loss sticks.
+	 */
+	private static final Identifier LOST_HEARTS = PickupMobSpawn.id("trivia_lost_hearts");
+
+	/** One heart, in health points. */
+	private static final double HEART = 2.0;
+
+	/** Never take the last heart: max health stays at least this. */
+	private static final double MIN_MAX_HEALTH = 2.0;
 
 	private static volatile TriviaConfig config = null;
 	private static volatile boolean enabled = false;
@@ -257,6 +274,8 @@ public final class PickupTrivia {
 		boolean correct = guess == question.answerIndex();
 		if (correct) {
 			pending.remove(player.getUUID());
+		} else {
+			loseHeart(player);
 		}
 
 		if (hasMenu(player)) {
@@ -269,6 +288,26 @@ public final class PickupTrivia {
 			player.sendSystemMessage(Component.literal("Wrong. Try again.").withStyle(ChatFormatting.RED));
 			ask(player, question);
 		}
+	}
+
+	/** Permanently lowers the player's max health by one heart, down to a single heart. */
+	private static void loseHeart(ServerPlayer player) {
+		AttributeInstance maxHealth = player.getAttribute(Attributes.MAX_HEALTH);
+		if (maxHealth == null || maxHealth.getValue() - HEART < MIN_MAX_HEALTH) {
+			return;
+		}
+
+		AttributeModifier current = maxHealth.getModifier(LOST_HEARTS);
+		double lost = current == null ? 0 : current.amount();
+		maxHealth.addOrReplacePermanentModifier(
+			new AttributeModifier(LOST_HEARTS, lost - HEART, AttributeModifier.Operation.ADD_VALUE));
+
+		if (player.getHealth() > player.getMaxHealth()) {
+			player.setHealth(player.getMaxHealth());
+		}
+
+		player.sendSystemMessage(Component.literal("Wrong answer - you lost a heart for good.")
+			.withStyle(ChatFormatting.DARK_RED));
 	}
 
 	/** Pins a frozen player to where they were, ignoring look direction. */
