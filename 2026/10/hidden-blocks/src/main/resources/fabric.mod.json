@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "hiddenblocks",
+	"version": "${version}",
+	"name": "Hidden Blocks",
+	"description": "Blocks are invisible until you mine them.",
+	"authors": [
+		"HughBone"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/hiddenblocks/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.hiddenblocks.HiddenBlocks"
+		]
+	},
+	"mixins": [
+		"hiddenblocks.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
