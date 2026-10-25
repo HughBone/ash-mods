@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "rideable-sulfur-cubes",
+	"version": "${version}",
+	"name": "Rideable Sulfur Cubes",
+	"description": "Tame, pet, and ride Sulfur Cubes while preserving their native archetype physics.",
+	"authors": [
+		"QuantumCreeper"
+	],
+	"contact": {
+		"homepage": "https://github.com/quantumcreeper/rideable-sulphur-cubes",
+		"sources": "https://github.com/quantumcreeper/rideable-sulphur-cubes"
+	},
+	"license": "MIT",
+	"icon": "assets/rideable-sulfur-cubes/icon.jpg",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"qc.aeonis.rsc.RideableSulphurCubes"
+		],
+		"client": [
+			"qc.aeonis.rsc.client.RideableSulphurCubesClient"
+		],
+		"fabric-datagen": [
+			"qc.aeonis.rsc.client.RideableSulphurCubesDataGenerator"
+		]
+	},
+	"mixins": [
+		"rideable-sulfur-cubes.mixins.json",
+		{
+			"config": "rideable-sulfur-cubes.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "rideable-sulfur-cubes-test",
+	"version": "1.0.0",
+	"name": "Rideable Sulfur Cube Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"qc.aeonis.rsc.test.RideFeelTest"
+		]
+	},
+	"depends": {
+		"rideable-sulfur-cubes": "*"
+	}
+}
