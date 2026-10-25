@@ -1,0 +1,26 @@
+{
+	"criteria": {
+		"opened": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"announce_to_chat": false,
+		"background": "minecraft:gui/advancements/backgrounds/stone",
+		"description": {
+			"translate": "advancements.advancementabilities.taking_inventory.description"
+		},
+		"icon": {
+			"id": "minecraft:book"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.advancementabilities.taking_inventory.title"
+		}
+	},
+	"requirements": [
+		[
+			"opened"
+		]
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.advancementabilities.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientInputMixin",
+		"KeyboardInputMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
