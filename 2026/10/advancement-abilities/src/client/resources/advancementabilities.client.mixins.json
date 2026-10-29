@@ -3,8 +3,9 @@
 	"package": "com.advancementabilities.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ClientInputMixin",
-		"KeyboardInputMixin"
+		"KeyboardInputMixin",
+		"LocalPlayerMixin",
+		"MinecraftMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

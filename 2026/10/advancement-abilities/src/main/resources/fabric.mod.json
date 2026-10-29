@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "advancementabilities",
 	"version": "${version}",
-	"name": "Advancement Abilities",
-	"description": "You start lying on the ground with no abilities. Every advancement unlocks the next one.",
+	"name": "Advancement Abilities Random",
+	"description": "A roguelike run: you start missing abilities, and every advancement rolls a random one, from getting Sprinting back to Phantom Wings.",
 	"authors": [
 		"HughBone"
 	],

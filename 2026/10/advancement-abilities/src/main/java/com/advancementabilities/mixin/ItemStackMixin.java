@@ -46,24 +46,18 @@ public abstract class ItemStackMixin {
 	private void advancementabilities$use(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
 		ItemStack stack = self();
 		Item item = this.getItem();
-		Ability needed;
-		boolean doesSomething;
-		if (stack.has(DataComponents.CONSUMABLE)) {
-			needed = Ability.EAT;
-			doesSomething = true;
-		} else if (item instanceof BlockItem && !stack.has(DataComponents.EQUIPPABLE)) {
+		// food and potions are always allowed
+		if (stack.has(DataComponents.CONSUMABLE) || item instanceof BlockItem && !stack.has(DataComponents.EQUIPPABLE)) {
 			return;
-		} else {
-			needed = Ability.USE_ITEMS;
-			// mirrors the components Item.use acts on
-			doesSomething = Overrides.overrides(item.getClass(), Item.class, "use")
-				|| stack.has(DataComponents.EQUIPPABLE)
-				|| stack.has(DataComponents.BLOCKS_ATTACKS)
-				|| stack.has(DataComponents.KINETIC_WEAPON);
 		}
+		// mirrors the components Item.use acts on
+		boolean doesSomething = Overrides.overrides(item.getClass(), Item.class, "use")
+			|| stack.has(DataComponents.EQUIPPABLE)
+			|| stack.has(DataComponents.BLOCKS_ATTACKS)
+			|| stack.has(DataComponents.KINETIC_WEAPON);
 		// items that do nothing on use keep vanilla's PASS, so the offhand still gets a turn
-		if (doesSomething && !Unlocks.has(player, needed)) {
-			Unlocks.deny(player, needed);
+		if (doesSomething && !Unlocks.has(player, Ability.USE_ITEMS)) {
+			Unlocks.deny(player, Ability.USE_ITEMS);
 			cir.setReturnValue(InteractionResult.FAIL);
 		}
 	}

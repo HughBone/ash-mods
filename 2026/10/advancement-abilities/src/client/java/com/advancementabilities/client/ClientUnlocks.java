@@ -1,6 +1,7 @@
 package com.advancementabilities.client;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 import com.advancementabilities.Ability;
@@ -10,11 +11,26 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 
 public final class ClientUnlocks {
-	public static volatile int count;
+	private static volatile Map<Ability, Integer> levels = Map.of();
 
 	private static final Map<Ability, Long> lastDeny = new EnumMap<>(Ability.class);
 
 	private ClientUnlocks() {}
+
+	public static int level(Ability a) {
+		return levels.getOrDefault(a, 0);
+	}
+
+	static void set(List<Integer> rolled) {
+		Ability[] all = Ability.values();
+		Map<Ability, Integer> m = new EnumMap<>(Ability.class);
+		for (int i : rolled) {
+			if (i >= 0 && i < all.length) {
+				m.merge(all[i], 1, Integer::sum);
+			}
+		}
+		levels = m;
+	}
 
 	public static void deny(Ability a) {
 		LocalPlayer player = Minecraft.getInstance().player;
@@ -31,7 +47,7 @@ public final class ClientUnlocks {
 	}
 
 	static void reset() {
-		count = 0;
+		levels = Map.of();
 		lastDeny.clear();
 	}
 }

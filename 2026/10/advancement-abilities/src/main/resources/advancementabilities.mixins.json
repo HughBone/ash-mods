@@ -3,7 +3,7 @@
 	"package": "com.advancementabilities.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"BlockItemMixin",
+		"BlockMixin",
 		"BlockStateBaseMixin",
 		"EntityMixin",
 		"ItemStackMixin",

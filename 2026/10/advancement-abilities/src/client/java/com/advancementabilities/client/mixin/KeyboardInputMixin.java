@@ -28,17 +28,8 @@ public abstract class KeyboardInputMixin extends ClientInput {
 		boolean jump = in.jump(), shift = in.shift(), sprint = in.sprint();
 		boolean clearMove = false;
 
-		if (!Unlocks.has(player, Ability.MOVE)) {
-			if (forward || backward || left || right) {
-				Unlocks.deny(player, Ability.MOVE);
-			}
-			clearMove = true;
-		}
-		if (jump && !Unlocks.has(player, Ability.JUMP)) {
-			Unlocks.deny(player, Ability.JUMP);
-			jump = false;
-		}
-		if (shift && !Unlocks.has(player, Ability.CROUCH)) {
+		// shift still dismounts, or Riding before Crouching would trap you in a boat
+		if (shift && !player.isPassenger() && !Unlocks.has(player, Ability.CROUCH)) {
 			Unlocks.deny(player, Ability.CROUCH);
 			shift = false;
 		}
@@ -46,17 +37,13 @@ public abstract class KeyboardInputMixin extends ClientInput {
 			Unlocks.deny(player, Ability.SPRINT);
 			sprint = false;
 		}
-		if (player.isInLiquid() && !Unlocks.has(player, Ability.SWIM)) {
-			if (jump) {
+		if (player.isInLiquid() && !player.onGround() && !Unlocks.has(player, Ability.SWIM)) {
+			// you sink, but can still walk along the bottom and hop off it
+			if (jump || forward || backward || left || right) {
 				Unlocks.deny(player, Ability.SWIM);
-				jump = false;
 			}
-			if (!player.onGround() && !clearMove) {
-				if (forward || backward || left || right) {
-					Unlocks.deny(player, Ability.SWIM);
-				}
-				clearMove = true;
-			}
+			jump = false;
+			clearMove = true;
 		}
 
 		if (clearMove) {

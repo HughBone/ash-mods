@@ -40,14 +40,14 @@ public abstract class BlockStateBaseMixin {
 			|| block instanceof SmithingTableBlock || block instanceof GrindstoneBlock || block instanceof BeaconBlock) {
 			return Ability.WORKSTATIONS;
 		}
-		return Ability.USE_BLOCKS;
+		return null;
 	}
 
 	@Inject(method = "useWithoutItem", at = @At("HEAD"), cancellable = true)
 	private void advancementabilities$useWithoutItem(Level level, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
 		Block block = this.getBlock();
 		Ability needed = advancementabilities$needed(block);
-		if (!Unlocks.has(player, needed)) {
+		if (needed != null && !Unlocks.has(player, needed)) {
 			if (Overrides.overrides(block.getClass(), BlockBehaviour.class, "useWithoutItem")) {
 				Unlocks.deny(player, needed);
 			}
@@ -60,7 +60,7 @@ public abstract class BlockStateBaseMixin {
 		CallbackInfoReturnable<InteractionResult> cir) {
 		Block block = this.getBlock();
 		Ability needed = advancementabilities$needed(block);
-		if (!Unlocks.has(player, needed)) {
+		if (needed != null && !Unlocks.has(player, needed)) {
 			if (Overrides.overrides(block.getClass(), BlockBehaviour.class, "useItemOn")) {
 				Unlocks.deny(player, needed);
 			}

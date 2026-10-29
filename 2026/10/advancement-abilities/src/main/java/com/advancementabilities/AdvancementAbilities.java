@@ -1,5 +1,6 @@
 package com.advancementabilities;
 
+import com.advancementabilities.net.DoubleJumpPayload;
 import com.advancementabilities.net.OpenedInventoryPayload;
 import com.advancementabilities.net.SyncUnlocksPayload;
 
@@ -24,6 +25,7 @@ public class AdvancementAbilities implements ModInitializer {
 	public void onInitialize() {
 		PayloadTypeRegistry.clientboundPlay().register(SyncUnlocksPayload.ID, SyncUnlocksPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(OpenedInventoryPayload.ID, OpenedInventoryPayload.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(DoubleJumpPayload.ID, DoubleJumpPayload.CODEC);
 
 		// Java has no "open your inventory" advancement, so the client reports it and we award our own
 		ServerPlayNetworking.registerGlobalReceiver(OpenedInventoryPayload.ID, (payload, context) -> {
@@ -33,10 +35,19 @@ public class AdvancementAbilities implements ModInitializer {
 			}
 		});
 
+		ServerPlayNetworking.registerGlobalReceiver(DoubleJumpPayload.ID, (payload, context) -> Boons.doubleJumped(context.player()));
+
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> UnlockTracker.update(handler.player, false));
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> UnlockTracker.forget(handler.player.getUUID()));
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> UnlockTracker.clear());
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> UnlockTracker.resync(newPlayer));
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+			UnlockTracker.sync(newPlayer);
+			if (!alive) {
+				// spawned before Heart Containers were applied
+				newPlayer.setHealth(newPlayer.getMaxHealth());
+			}
+		});
+		Boons.register();
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> AbilitiesCommand.register(dispatcher));
 	}

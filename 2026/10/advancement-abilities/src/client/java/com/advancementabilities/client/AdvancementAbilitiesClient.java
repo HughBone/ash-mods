@@ -15,10 +15,10 @@ public class AdvancementAbilitiesClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		Unlocks.isLocalPlayer = p -> p == Minecraft.getInstance().player;
-		Unlocks.clientCount = () -> ClientUnlocks.count;
+		Unlocks.clientLevel = ClientUnlocks::level;
 		Unlocks.clientDeny = ClientUnlocks::deny;
 
-		ClientPlayNetworking.registerGlobalReceiver(SyncUnlocksPayload.ID, (payload, context) -> ClientUnlocks.count = payload.count());
+		ClientPlayNetworking.registerGlobalReceiver(SyncUnlocksPayload.ID, (payload, context) -> ClientUnlocks.set(payload.rolled()));
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			if (screen instanceof InventoryScreen && ClientPlayNetworking.canSend(OpenedInventoryPayload.ID)) {
 				ClientPlayNetworking.send(OpenedInventoryPayload.INSTANCE);
