@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "brewanything",
+	"version": "${version}",
+	"name": "Brew Anything",
+	"description": "Brew a potion out of any item or block. Potion of Bedrock, Potion of TNT, Potion of Oak Sapling, and about a hundred more.",
+	"authors": [
+		"HughBone"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/brewanything/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.brewanything.BrewAnything"
+		]
+	},
+	"mixins": [
+		"brewanything.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

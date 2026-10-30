@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "brewanything-test",
+	"version": "1.0.0",
+	"name": "Brew Anything Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.brewanything.test.BrewTests"
+		]
+	},
+	"depends": {
+		"brewanything": "*"
+	}
+}
