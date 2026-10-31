@@ -687,11 +687,11 @@ public final class Body {
 		Brews.register(GOLDEN_HEARTS, Items.GOLDEN_APPLE);
 		Brews.register(EVERYTHING_GOOD, Items.ENCHANTED_GOLDEN_APPLE);
 		Brews.register(NINE_LIVES, Items.TOTEM_OF_UNDYING);
-		Brews.register(PUFFED, Items.PUFFERFISH);
+		Brews.register(PUFFED, Items.PUFFERFISH_BUCKET);
 		Brews.register(CACTUS, Items.CACTUS);
-		Brews.register(SUGAR_RUSH, Items.SUGAR);
+		Brews.register(SUGAR_RUSH, Items.COOKIE);
 		Brews.register(MAD_HATTER, Items.CINNABAR);
-		Brews.register(GHOST, Items.PHANTOM_MEMBRANE);
+		Brews.register(GHOST, Items.SOUL_LANTERN);
 		Brews.register(GODHOOD, Items.NETHER_STAR);
 		Brews.register(FISH, Items.COD, Items.SALMON, Items.TROPICAL_FISH);
 		Brews.register(HEAVY, Items.NETHERITE_BLOCK);

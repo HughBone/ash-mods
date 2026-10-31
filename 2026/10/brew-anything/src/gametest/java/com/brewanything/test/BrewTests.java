@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.BrewingRecipe;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -69,8 +70,24 @@ public class BrewTests {
 		stand.setItem(4, new ItemStack(Items.BLAZE_POWDER));
 		helper.succeedWhen(() -> {
 			helper.assertTrue(stand.getItem(0).getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.SWIFTNESS), "awkward + sugar should be swiftness");
-			helper.assertTrue(Brewing.ingredient(stand.getItem(1)) == Items.SUGAR, "thick + sugar should be the sugar rush");
+			helper.assertTrue(Brewing.ingredient(stand.getItem(1)) == null, "thick + sugar should not make a custom potion");
 		});
+	}
+
+	@GameTest
+	public void vanillaReagentsAreNeverOverridden(GameTestHelper helper) {
+		for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
+			if (holder.value() instanceof BrewingRecipe recipe) {
+				for (Item item : BuiltInRegistries.ITEM) {
+					if (recipe.getReagent().test(new ItemStack(item))) {
+						helper.assertTrue(Brewing.isVanillaReagent(item), item + " is a vanilla brewing ingredient but can make a custom potion");
+						helper.assertTrue(!Brewing.isReagent(new ItemStack(item)), item + " still counts as a custom reagent");
+					}
+				}
+			}
+		}
+		helper.assertTrue(Brewing.brew(PotionContents.createItemStack(Items.POTION, Potions.THICK), new ItemStack(Items.SUGAR)).isEmpty(), "thick + sugar brewed something");
+		helper.succeed();
 	}
 
 	@GameTest(maxTicks = 1200)

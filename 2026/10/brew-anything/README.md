@@ -12,7 +12,7 @@ Put the mod jar and [Fabric API](https://modrinth.com/mod/fabric-api) in your `m
 2. Put it in a brewing stand with any item or block as the ingredient.
 3. You get a **Potion of _whatever you put in_**. Its tooltip says what it does.
 
-- **Vanilla recipes still come first.** Awkward + Sugar is still Swiftness. To get the Sugar Rush below, brew Sugar into a **Thick Potion** instead. Thick Potions have no vanilla recipes apart from gunpowder and dragon's breath, so they take any ingredient.
+- **Vanilla potions are never replaced.** Every vanilla brewing ingredient (Sugar, Slime Block, Breeze Rod, Cobweb, Stone, Pufferfish, Phantom Membrane, Redstone, Glowstone Dust and the rest) still makes its normal potion and nothing else, from any base. Everything else brews into an Awkward or Thick Potion.
 - **Gunpowder** turns any of these potions into a splash potion, and **Dragon's Breath** turns a splash potion into a lingering one. You can also start from a splash or lingering Awkward or Thick Potion. Thrown potions hit every creature they splash, so you can make a zombie explode, put a mob in jail, or give a cow the Final Boss treatment.
 - Drinking the same potion again restarts it.
 
@@ -35,12 +35,12 @@ Put the mod jar and [Fabric API](https://modrinth.com/mod/fabric-api) in your `m
 | Golden Apple | **Absorption CCLV.** 1,020 golden hearts, more than fit on your screen. 2 min |
 | Enchanted Golden Apple | **Everything good.** Every beneficial effect in the game at level X at once. 60s |
 | Totem of Undying | **Nine Lives.** The first nine times you'd die in the next three minutes, you pop a totem instead. |
-| Pufferfish | **Puffed Up.** You inflate to three times your size, and anything touching you gets poisoned. 30s |
+| Bucket of Pufferfish | **Puffed Up.** You inflate to three times your size, and anything touching you gets poisoned. 30s |
 | Cactus | **Cactus Skin.** Whatever hits you takes double the damage back, and brushing past you stings. 60s |
-| Sugar | **SUGAR RUSH!!!** Speed X, Haste X and screaming for 30 seconds. Then the crash: Slowness, Mining Fatigue, Weakness. |
+| Cookie | **SUGAR RUSH!!!** Speed X, Haste X and screaming for 30 seconds. Then the crash: Slowness, Mining Fatigue, Weakness. |
 | Cinnabar | **Mad Hatter.** Cinnabar is mercury ore. Every three seconds you get a random effect at a random level. 40s |
 | Cod / Salmon / Tropical Fish | **Fish Out of Water.** You can only breathe underwater, where you swim like a dolphin. On land you suffocate and flop around. 60s |
-| Phantom Membrane | **Ghost.** Spectator mode for 15 seconds, so you can fly through walls. You're put back above ground afterwards. |
+| Soul Lantern | **Ghost.** Spectator mode for 15 seconds, so you can fly through walls. You're put back above ground afterwards. |
 | Nether Star | **Godhood.** Creative Mode for 30 seconds. |
 | Dragon Egg | **Final Boss.** 100 hearts, 1.6x size, extra damage, and every player nearby gets a purple boss bar with your name on it, plus boss music. 2 min |
 | Poisonous Potato | **Couch Potato.** You turn into a giant potato. You can't move, but you heal very fast. 45s |
@@ -55,7 +55,7 @@ Put the mod jar and [Fabric API](https://modrinth.com/mod/fabric-api) in your `m
 | Fire Charge | **Human Cannonball.** You're fired the way you're looking and explode on impact. You're fine. |
 | Firework Rocket | **Blast Off.** You rocket into the sky and burst into fireworks at the top, then drift down with Slow Falling. |
 | Wind Charge | **Laser Arrows.** Arrows you shoot (bow or crossbow) have no gravity and fly in a perfectly straight line until they hit something. 60s |
-| Breeze Rod | **Gale Force.** Every time you sneak, a wind burst launches you up and forwards and blows everything nearby away. 30s |
+| Dried Ghast | **Gale Force.** Every time you sneak, a wind burst launches you up and forwards and blows everything nearby away. 30s |
 | Creeper Head | **Creeper.** Hold sneak for a second and a half and you explode. You survive and can do it again. 60s |
 | End Crystal | **Volatile.** You regenerate constantly under a beam of light, but if anything hits you, you explode. 60s |
 | Blaze Rod | **Flamethrower.** A constant stream of fireballs out of your face. Fire Resistance included. 15s |
@@ -121,7 +121,7 @@ Put the mod jar and [Fabric API](https://modrinth.com/mod/fabric-api) in your `m
 | Minecart with Furnace | **Choo Choo.** You're a steam locomotive: full speed ahead, no brakes, with a whistle, and anything in your way gets flattened. 20s |
 | Heart of the Sea | **Moses.** The sea parts around you. Walk down to the ocean floor and the water closes up behind you. 60s |
 | Lily Pad | **Water Walker.** Lily pads appear under your feet, so you can walk across lakes and oceans. 60s |
-| String / Cobweb | **Spider-Man.** You climb walls, and sneaking fires a web line that yanks you towards whatever you're looking at. 60s |
+| String | **Spider-Man.** You climb walls, and sneaking fires a web line that yanks you towards whatever you're looking at. 60s |
 | Ender Chest | **Swap Space.** Your inventory and your Ender Chest swap contents. Your hotbar stays put. |
 
 ### The world

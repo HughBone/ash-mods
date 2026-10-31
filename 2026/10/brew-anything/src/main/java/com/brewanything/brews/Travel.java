@@ -516,7 +516,7 @@ public final class Travel {
 		Brews.register(CHOO_CHOO, Items.FURNACE_MINECART);
 		Brews.register(MOSES, Items.HEART_OF_THE_SEA);
 		Brews.register(WATER_WALKER, Items.LILY_PAD);
-		Brews.register(SPIDER_MAN, Items.STRING, Items.COBWEB);
+		Brews.register(SPIDER_MAN, Items.STRING);
 		Brews.register(SWAP_SPACE, Items.ENDER_CHEST);
 	}
 }

@@ -3,6 +3,7 @@ package com.brewanything;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,9 +28,20 @@ public final class Brewing {
 	private Brewing() {
 	}
 
+	/** Every reagent in a vanilla brewing recipe. These always keep their vanilla potions, whatever the base. */
+	private static final Set<Item> VANILLA_REAGENTS = Set.of(
+		Items.NETHER_WART, Items.REDSTONE, Items.GLOWSTONE_DUST, Items.FERMENTED_SPIDER_EYE, Items.GUNPOWDER, Items.DRAGON_BREATH,
+		Items.SUGAR, Items.RABBIT_FOOT, Items.GLISTERING_MELON_SLICE, Items.SPIDER_EYE, Items.PUFFERFISH, Items.MAGMA_CREAM,
+		Items.GOLDEN_CARROT, Items.BLAZE_POWDER, Items.GHAST_TEAR, Items.TURTLE_HELMET, Items.PHANTOM_MEMBRANE,
+		Items.BREEZE_ROD, Items.SLIME_BLOCK, Items.STONE, Items.COBWEB);
+
+	public static boolean isVanillaReagent(Item item) {
+		return VANILLA_REAGENTS.contains(item);
+	}
+
 	/** Anything that can sit in the brewing stand's ingredient slot. */
 	public static boolean isReagent(ItemStack stack) {
-		return !stack.isEmpty() && Brews.forItem(stack.getItem()) != null;
+		return !stack.isEmpty() && !isVanillaReagent(stack.getItem()) && Brews.forItem(stack.getItem()) != null;
 	}
 
 	private static boolean isBottle(ItemStack stack) {

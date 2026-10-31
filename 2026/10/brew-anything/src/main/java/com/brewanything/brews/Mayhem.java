@@ -770,7 +770,7 @@ public final class Mayhem {
 		Brews.register(TNT, Items.TNT);
 		Brews.register(HUMAN_CANNONBALL, Items.FIRE_CHARGE);
 		Brews.register(BLAST_OFF, Items.FIREWORK_ROCKET);
-		Brews.register(GALE, Items.BREEZE_ROD);
+		Brews.register(GALE, Items.DRIED_GHAST);
 		Brews.register(LASER, Items.WIND_CHARGE);
 		Brews.register(CREEPER, Items.CREEPER_HEAD);
 		Brews.register(VOLATILE, Items.END_CRYSTAL);
