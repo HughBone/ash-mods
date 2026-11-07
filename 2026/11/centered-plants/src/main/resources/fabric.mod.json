@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "centeredplants",
+	"version": "${version}",
+	"name": "Centered Plants",
+	"description": "Sneak while placing flowers, grass, bamboo and other plants to put them perfectly in the center of the block instead of at a random offset.",
+	"authors": [
+		"HughBone"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"mixins": [
+		"centeredplants.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

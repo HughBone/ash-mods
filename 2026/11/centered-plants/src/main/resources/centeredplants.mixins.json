@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "com.centeredplants.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockItemMixin",
+		"BlockMixin",
+		"BlockStateBaseMixin",
+		"PropertiesAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

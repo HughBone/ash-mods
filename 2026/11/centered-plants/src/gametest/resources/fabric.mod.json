@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "centeredplants-test",
+	"version": "1.0.0",
+	"name": "Centered Plants Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.centeredplants.test.CenteredPlantsTests"
+		]
+	},
+	"depends": {
+		"centeredplants": "*"
+	}
+}
