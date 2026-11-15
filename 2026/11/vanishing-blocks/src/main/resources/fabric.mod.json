@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "vanishingblocks",
+	"version": "${version}",
+	"name": "Vanishing Blocks",
+	"description": "Every few blocks you walk, a random block type is deleted from the whole game. Turn it on with /vanishingblocks on.",
+	"authors": [
+		"HughBone"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.vanishingblocks.VanishingBlocks"
+		]
+	},
+	"mixins": [
+		"vanishingblocks.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

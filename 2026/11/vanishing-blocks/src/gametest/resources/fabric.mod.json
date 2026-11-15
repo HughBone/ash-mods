@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "vanishingblocks-test",
+	"version": "1.0.0",
+	"name": "Vanishing Blocks Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.vanishingblocks.test.VanishingBlocksTests"
+		]
+	},
+	"depends": {
+		"vanishingblocks": "*"
+	}
+}
