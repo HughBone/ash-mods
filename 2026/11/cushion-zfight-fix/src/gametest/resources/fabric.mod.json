@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "cushionfix-test",
+	"version": "1.0.0",
+	"name": "Cushion Z-Fighting Fix Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.cushionfix.test.CushionZFightTest"
+		]
+	},
+	"depends": {
+		"cushionfix": "*"
+	}
+}
