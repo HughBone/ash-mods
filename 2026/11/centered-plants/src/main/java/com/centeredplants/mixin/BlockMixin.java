@@ -17,7 +17,9 @@ public abstract class BlockMixin {
 	@WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V"))
 	private void centeredplants$addOffsetProperty(Block self, StateDefinition.Builder<Block, BlockState> builder, Operation<Void> original, @Local(argsOnly = true) BlockBehaviour.Properties properties) {
 		original.call(self, builder);
-		if (((PropertiesAccessor) properties).centeredplants$offsetFunction() != null) {
+		// A block with its own "offset" property is left alone: adding a second one would crash the game.
+		if (((PropertiesAccessor) properties).centeredplants$offsetFunction() != null
+			&& !((StateDefinitionBuilderAccessor) builder).centeredplants$properties().containsKey(CenteredPlants.OFFSET.getName())) {
 			builder.add(CenteredPlants.OFFSET);
 		}
 	}

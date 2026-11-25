@@ -5,8 +5,15 @@
 	"name": "Centered Plants Tests",
 	"environment": "*",
 	"entrypoints": {
+		"main": [
+			"com.centeredplants.test.TestBlocks"
+		],
+		"fabric-client-gametest": [
+			"com.centeredplants.test.ClientTests"
+		],
 		"fabric-gametest": [
-			"com.centeredplants.test.CenteredPlantsTests"
+			"com.centeredplants.test.CenteredPlantsTests",
+			"com.centeredplants.test.EdgeCaseTests"
 		]
 	},
 	"depends": {

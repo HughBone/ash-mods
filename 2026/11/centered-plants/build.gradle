@@ -17,8 +17,19 @@ fabricApi {
 		createSourceSet = true
 		modId = "centeredplants-test"
 		enableGameTests = true
-		enableClientGameTests = false
+		enableClientGameTests = true
 		eula = true
+	}
+}
+
+loom.runs.configureEach {
+	// Written by a game test, read by scripts/world_test.py.
+	if (name == "gameTest") {
+		property "centeredplants.idsFile", layout.buildDirectory.file("centeredplants-ids.txt").get().asFile.absolutePath
+	}
+	// Optional address of an unmodded server for the client test to join, see scripts/world_test.py.
+	if (name == "clientGameTest" && providers.gradleProperty("vanillaServer").present) {
+		property "centeredplants.vanillaServer", providers.gradleProperty("vanillaServer").get()
 	}
 }
 

@@ -3,10 +3,19 @@
 	"package": "com.centeredplants.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"BambooSaplingBlockMixin",
+		"BambooStalkBlockMixin",
 		"BlockItemMixin",
 		"BlockMixin",
 		"BlockStateBaseMixin",
-		"PropertiesAccessor"
+		"BuiltInRegistriesMixin",
+		"EyeblossomBlockMixin",
+		"IdMapperAccessor",
+		"PropertiesAccessor",
+		"ShortDryGrassBlockMixin",
+		"SpeleothemBlockMixin",
+		"StateDefinitionBuilderAccessor",
+		"TallGrassBlockMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

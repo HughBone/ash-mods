@@ -9,6 +9,14 @@
 	],
 	"license": "CC0-1.0",
 	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.centeredplants.CenteredPlants"
+		],
+		"client": [
+			"com.centeredplants.CenteredPlantsClient"
+		]
+	},
 	"mixins": [
 		"centeredplants.mixins.json"
 	],

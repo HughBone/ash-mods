@@ -17,10 +17,13 @@ public abstract class BlockStateBaseMixin {
 	@Shadow
 	protected abstract BlockState asState();
 
+	@Shadow
+	public abstract boolean hasOffsetFunction();
+
 	@Inject(method = "getOffset", at = @At("HEAD"), cancellable = true)
 	private void centeredplants$center(BlockPos pos, CallbackInfoReturnable<Vec3> cir) {
-		BlockState state = this.asState();
-		if (state.hasProperty(CenteredPlants.OFFSET) && !state.getValue(CenteredPlants.OFFSET)) {
+		// Called for every block that gets rendered: get out early for the ones without an offset.
+		if (this.hasOffsetFunction() && CenteredPlants.isCentered(this.asState())) {
 			cir.setReturnValue(Vec3.ZERO);
 		}
 	}
