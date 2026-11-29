@@ -8,6 +8,7 @@
 		"HughBone"
 	],
 	"license": "CC0-1.0",
+	"icon": "assets/centeredplants/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
